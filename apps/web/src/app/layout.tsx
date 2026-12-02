@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Inter, JetBrains_Mono, Poppins } from "next/font/google";
+import { EB_Garamond, Geist, Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "./globals.css";
@@ -44,6 +44,22 @@ const geist = Geist({
   display: "swap",
 });
 
+/**
+ * EB Garamond — the face the `garamond` résumé template is set in, and the only webfont any template
+ * uses.
+ *
+ * Self-hosted like the others, so a printed CV never waits on a third-party CDN, and `PrintTrigger`
+ * awaits `document.fonts.ready` before opening the dialog — which is what keeps the sheet from being
+ * measured with Georgia and re-flowing mid-print. Only `template-garamond.tsx` consumes the variable.
+ */
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-eb-garamond",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${messages.app.name} — ${messages.app.tagline}`,
@@ -63,7 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }): React
   return (
     <html
       lang="fr"
-      className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable} ${geist.variable}`}
+      className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable} ${geist.variable} ${ebGaramond.variable}`}
     >
       <body>
         <Providers>{children}</Providers>

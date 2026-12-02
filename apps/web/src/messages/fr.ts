@@ -448,6 +448,8 @@ export const messages = {
       "Aucun modèle graphique pour ce format pour l'instant. Le modèle ATS ci-dessus convient à toutes les candidatures en ligne.",
     templates: {
       ats: "ATS (texte brut)",
+      // Les deux conventions : une colonne, sans photo.
+      garamond: "Garamond",
       // Canada / États-Unis
       classic: "Classique",
       timeline: "Timeline",

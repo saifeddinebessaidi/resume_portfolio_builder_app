@@ -136,6 +136,19 @@ export const RESUME_TEMPLATES = [
     portrait: false,
   },
   {
+    /**
+     * Ported from the résumé builder's own navy-serif design. Listed under **both** conventions for the
+     * same reason `ats` is: it carries no portrait and no European-only field, so it is correct on a
+     * North-American résumé and on a European CV alike. One column, standard headings — the contact
+     * grid is two columns of six short sequential items, which a parser reads in DOM order.
+     */
+    id: "garamond",
+    styles: [ResumeTemplateStyle.NORTH_AMERICA, ResumeTemplateStyle.EUROPE],
+    columns: 1,
+    atsSafe: true,
+    portrait: false,
+  },
+  {
     id: "classic",
     styles: [ResumeTemplateStyle.NORTH_AMERICA],
     columns: 1,

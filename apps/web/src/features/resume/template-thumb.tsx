@@ -78,6 +78,32 @@ const THUMBS: Record<ResumeTemplateId, ReactNode> = {
     </>
   ),
 
+  /** Garamond: large name left, italic title, a two-column contact grid with icon dots, ruled sections. */
+  garamond: (
+    <>
+      <rect x={4} y={5} width={21} height={3} rx={0.5} fill="#2c5070" />
+      <rect x={4} y={10} width={13} height={1.4} rx={0.4} fill="#6d8ba8" />
+      {/* the contact grid: a dot and a line, twice across, three rows down */}
+      {[14.5, 17.5, 20.5].map((y) => (
+        <g key={y}>
+          <circle cx={4.8} cy={y} r={0.8} fill="#2c5070" />
+          <rect x={6.6} y={y - 0.55} width={11} height={1.1} rx={0.4} fill={FAINT} />
+          <circle cx={21.8} cy={y} r={0.8} fill="#2c5070" />
+          <rect x={23.6} y={y - 0.55} width={11} height={1.1} rx={0.4} fill={FAINT} />
+        </g>
+      ))}
+      <rect x={4} y={25} width={10} height={1.3} rx={0.4} fill="#2c5070" />
+      <rect x={4} y={27.2} width={33} height={0.4} fill="#9fb3c8" />
+      <Lines x={4} y={29.5} w={33} count={3} gap={2.2} />
+      <rect x={4} y={38} width={14} height={1.3} rx={0.4} fill="#2c5070" />
+      <rect x={4} y={40.2} width={33} height={0.4} fill="#9fb3c8" />
+      <Lines x={4} y={42.5} w={33} count={2} gap={2.2} />
+      <rect x={4} y={49} width={13} height={1.3} rx={0.4} fill="#2c5070" />
+      <rect x={4} y={51.2} width={33} height={0.4} fill="#9fb3c8" />
+      <Lines x={6} y={53.5} w={31} count={2} gap={2.2} />
+    </>
+  ),
+
   /** Classic: centred name, contact strip between rules, ruled sections, a skills grid. */
   classic: (
     <>

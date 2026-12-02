@@ -5,6 +5,7 @@ import { SHEET, Watermark } from "./template-parts";
 import { buildAtsBlocks } from "./ats-template";
 import { TemplateAurora } from "./template-aurora";
 import { TemplateBlush } from "./template-blush";
+import { TemplateGaramond } from "./template-garamond";
 import { TemplateNavy } from "./template-navy";
 import { TemplateTerracotta } from "./template-terracotta";
 import { TemplateClassic } from "./template-classic";
@@ -64,6 +65,8 @@ export function ResumeSheet({
         return <TemplateNavy data={data} placeholders={placeholders} />;
       case "terracotta":
         return <TemplateTerracotta data={data} placeholders={placeholders} />;
+      case "garamond":
+        return <TemplateGaramond data={data} placeholders={placeholders} />;
       case "ats":
         return <AtsSheet data={data} placeholders={placeholders} />;
     }
